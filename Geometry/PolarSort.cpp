@@ -1,16 +1,19 @@
+/*
+Ordena los puntos del vector "v" usando como pivote el punto p
+*/
+
+#include "Point.cpp"
+
+int half(point a){
+    return a.y<0 || (a.y==0 && a.x<0);
+}
+
 void polar_sort(vector<point>& v,point p){
     sort(all(v),[&](point a,point b){
-        ll x=a.x-p.x,y=a.y-p.y;
-        ll X=b.x-p.x,Y=b.y-p.y;
-
-        bool h=y<0 || (y==0 && x<0);
-        bool H=Y<0 || (Y==0 && X<0);
-
-        if(h!=H) return h<H;
-
-        ll c=x*Y-y*X;
+        a=a-p; b=b-p;
+        if(half(a)!=half(b)) return half(a)<half(b);
+        ll c=a.cross(b);
         if(c) return c>0;
-
-        return x*x+y*y<X*X+Y*Y;
+        return a.norm2()<b.norm2();
     });
 }
